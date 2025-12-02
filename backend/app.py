@@ -11,7 +11,7 @@ load_dotenv()
 
 # Database config
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST", "127.0.0.1"),
+    "host": os.getenv("DB_HOST", "mysql"),
     "user": os.getenv("DB_USER", "hostel"),
     "password": os.getenv("DB_PASSWORD", "admin@123"),
     "database": os.getenv("DB_NAME", "hostel_db"),
@@ -38,6 +38,10 @@ app.secret_key = os.getenv("FLASK_SECRET", "dev-secret-change-me")
 def get_conn():
     return cnxpool.get_connection()
 
+@app.route("/")
+def home():
+    return "Backend is running! Database initialized."
+
 # ---------------------------------------------------------
 # 1️⃣ GET ALL STUDENTS (React calls this)
 # ---------------------------------------------------------
@@ -52,9 +56,9 @@ def get_students():
             like = f"%{keyword}%"
             sql = """
             SELECT * FROM students
-            WHERE CAST(id AS CHAR) LIKE %s 
-            OR name LIKE %s 
-            OR room LIKE %s 
+            WHERE CAST(id AS CHAR) LIKE %s
+            OR name LIKE %s
+            OR room LIKE %s
             OR phone LIKE %s
             ORDER BY created_at DESC
             """
@@ -118,8 +122,8 @@ def edit_student(sid):
 
     try:
         update_sql = """
-            UPDATE students 
-            SET name=%s, room=%s, phone=%s, email=%s 
+            UPDATE students
+            SET name=%s, room=%s, phone=%s, email=%s
             WHERE id=%s
         """
         cursor.execute(update_sql, (name, room, phone, email, sid))

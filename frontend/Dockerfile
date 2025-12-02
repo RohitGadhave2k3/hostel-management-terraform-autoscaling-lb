@@ -1,35 +1,24 @@
-# FROM node:18-alpine
 
-# WORKDIR /app
-# COPY package.json package-lock.json ./
-
-# # Prevent interactive prompts
-# ENV CI=true
-
-# RUN npm install
-
-# COPY . .
-
-# # Expose React dev server port
-# EXPOSE 3000
-
-# CMD ["npm", "start"]
-
-FROM node:18-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
+# Copy package files first for better caching
 COPY package*.json ./
 
+# Install dependencies
 RUN npm install
 
+# Copy the rest of the app
 COPY . .
 
-# Vite runs on port 5173
-EXPOSE 5173
+# Ensure vite binary exists and is executable
+RUN ls -l node_modules/.bin || true
+RUN chmod +x node_modules/.bin/vite || true
 
-# Required to allow external access
+EXPOSE 5173
 ENV HOST=0.0.0.0
 ENV PORT=5173
 
-CMD ["npm", "run", "dev"]
+CMD ["npm", "run", "dev", "--", "--host"]
+

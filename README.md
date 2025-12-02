@@ -71,3 +71,4 @@ Ensure MySQL is running and accessible at 127.0.0.1:3306.
 Update .env file if you want to change DB credentials.
 
 Add .gitignore to exclude node_modules/, .env, and other unnecessary files.
+# hostel-management-terraform-autoscaling-lb
